@@ -1,0 +1,8 @@
+[project]
+name = "fde-portfolio"
+version = "0.1.0"
+description = "Applied AI portfolio: RAG + tool-calling agent + MCP server + reproducible evals (zero dependencies)"
+requires-python = ">=3.10"
+
+[project.scripts]
+fde = "fde_portfolio.cli:main"

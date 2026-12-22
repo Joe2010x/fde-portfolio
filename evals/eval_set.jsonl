@@ -1,0 +1,9 @@
+{"question": "How long are Idempotency-Key values kept for payments?", "doc": "billing_api.md", "must_include": ["24"], "answerable": true}
+{"question": "What happens after a subscription charge fails three times?", "doc": "billing_api.md", "must_include": ["past_due"], "answerable": true}
+{"question": "How are webhook events signed?", "doc": "billing_api.md", "must_include": ["hmac", "sha256"], "answerable": true}
+{"question": "Which queues carry email and SMS notifications?", "doc": "messaging_runbook.md", "must_include": ["email.send", "sms.send"], "answerable": true}
+{"question": "How do I replay a dead-lettered message?", "doc": "messaging_runbook.md", "must_include": ["acme-msg replay"], "answerable": true}
+{"question": "What is the default API rate limit per tenant?", "doc": "billing_api.md", "must_include": ["100"], "answerable": true}
+{"question": "When is the blameless post-incident review due?", "doc": "oncall_handbook.md", "must_include": ["5 business days"], "answerable": true}
+{"question": "What is the salary of the Acme Cloud CEO?", "doc": "", "must_include": [], "answerable": false}
+{"question": "Which cloud region hosts the production database?", "doc": "", "must_include": [], "answerable": false}
