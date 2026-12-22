@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fde-portfolio — RAG · tool-calling agent · MCP · evals</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e6e9ef; --dim:#8b93a7;
+          --accent:#5cc8ff; --ok:#3ddc84; --warn:#ffb454; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:860px; margin:0 auto; padding:48px 22px 80px; }
+  h1 { font-size:32px; margin:0 0 6px; letter-spacing:-.01em; }
+  .sub { color:var(--dim); font-size:16px; margin-bottom:26px; }
+  .pill { display:inline-block; font-size:12px; border:1px solid var(--line); border-radius:999px;
+          padding:2px 10px; color:var(--dim); margin:0 6px 8px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:24px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:15px; }
+  .card p { margin:0; color:var(--dim); font-size:14px; }
+  .metric { font-size:26px; font-weight:700; color:var(--ok); }
+  pre { background:#11151c; border:1px solid var(--line); border-radius:12px; padding:16px;
+        overflow:auto; font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:#dfe5f1; }
+  h2 { font-size:18px; margin:34px 0 10px; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .btn { border:1px solid var(--line); border-radius:9px; padding:8px 14px; font-size:14px;
+         background:#1c2029; color:var(--text); }
+  .btn.primary { background:#12384f; border-color:#2e6f96; color:#e8f6ff; }
+  footer { color:var(--dim); font-size:13px; margin-top:46px; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>fde-portfolio</h1>
+  <div class="sub">Applied-AI reference project by <strong>Dongping Joe Sun</strong> — retrieval-augmented generation,
+    tool-calling agents, an MCP server and reproducible evals. Zero dependencies: stdlib Python only.</div>
+
+  <span class="pill">Python</span><span class="pill">RAG / BM25</span><span class="pill">tool calling</span>
+  <span class="pill">MCP stdio server</span><span class="pill">evals</span><span class="pill">CI with GitHub Actions</span>
+
+  <div class="grid">
+    <div class="card"><div class="metric">1.0</div><h3>retrieval hit@3</h3><p>9-case eval set, expected doc in top 3</p></div>
+    <div class="card"><div class="metric">1.0</div><h3>MRR</h3><p>expected document ranked first</p></div>
+    <div class="card"><div class="metric">1.0</div><h3>answer accuracy</h3><p>LLM answers contain required facts</p></div>
+    <div class="card"><div class="metric">1.0</div><h3>abstention</h3><p>unsupported questions return "Not found in the documents."</p></div>
+  </div>
+
+  <h2>What it does</h2>
+  <pre>sample_docs/*.md ──► corpus.py (heading-aware chunking)
+                         │
+                         ▼
+                   retrieve.py (BM25 + [n] source citations)
+                    │                         │
+          agent.py (bounded tool loop)   mcp_server.py (stdio JSON-RPC)
+          search_docs / fetch_doc        search_docs / answer_question
+                    │
+                    ▼
+              evals.py (hit@3 · MRR · answer accuracy · abstention)</pre>
+
+  <h2>Quickstart</h2>
+  <pre>git clone https://github.com/Joe2010x/fde-portfolio.git
+cd fde-portfolio
+python3 -m unittest discover -s tests -v    # 12 tests, no dependencies
+python3 -m fde_portfolio.cli ask "How long are idempotency keys kept?" --offline
+export DEEPSEEK_API_KEY=...                 # or ~/.hermes/.env
+python3 -m fde_portfolio.cli eval --llm      # live tool-loop + answer eval</pre>
+
+  <h2>Design notes</h2>
+  <div class="card">
+    <p>· <strong>Grounded, not confident-wrong</strong>: prompts require [n] citations and an exact abstain string,
+    and the eval suite fails if either is violated.<br>
+    · <strong>Bounded agent</strong>: max 4 tool steps, then a forced summarisation call; unknown tools return errors to the model.<br>
+    · <strong>MCP server</strong>: newline-delimited JSON-RPC over stdio with initialize / ping / tools/list / tools/call.<br>
+    · <strong>Deterministic and dependency-free</strong>: swap BM25 for a vector store behind the same search(query, k) interface.</p>
+  </div>
+
+  <div class="links">
+    <a class="btn primary" href="https://github.com/Joe2010x/fde-portfolio">GitHub repository ↗</a>
+    <a class="btn" href="https://github.com/Joe2010x">GitHub profile</a>
+    <a class="btn" href="https://www.linkedin.com/in/joesun1808/">LinkedIn</a>
+    <a class="btn" href="https://www.fyelan.com/joe/">Portfolio site</a>
+  </div>
+
+  <footer>Dongping Joe Sun · Täby/Stockholm, Sweden · Swedish &amp; UK citizen — full right to work in EU/EEA, UK and Ireland, no sponsorship required.</footer>
+</div>
+</body>
+</html>

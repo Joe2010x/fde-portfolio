@@ -5,6 +5,8 @@ retrieval over real documents, a bounded tool-calling agent with citations and a
 an MCP stdio server, and a reproducible eval harness. Built to be read in 10 minutes and
 extended into a production pattern (swap BM25 for a vector store, add auth, add CI).
 
+**Live overview page:** https://joe2010x.github.io/fde-portfolio/
+
 ```
 docs (.md/.txt) ──► corpus.py (heading-aware chunking)
                          │
